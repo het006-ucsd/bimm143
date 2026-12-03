@@ -1,0 +1,15 @@
+# BIMM 143
+My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F26/)
+
+- Class 04: [Introduction to R]()
+- Class 05: [Data Viz with ggplot]()
+- Class 06: [R Function]()
+- Class 07: [Introduction to Machine learning for bioinformatics]()
+- Class 08: [Unsupervised learning mini-projects]()
+- Class 09: [Structural Bioinformatics pt1]()
+- Class 10: [Candy mini-project]()
+- Class 11: [Structural Bioinformatics pt2]()
+- Class 12: [Transcriptomics, RNA-Seq analysis, and the interpretation of gene lists]()
+- Class 13: [RNA-Seq mini project]()
+- Class 14: [Hands-on with Git and GitHub]()
+- Class 15: [Essential UNIX for bioinformatics]()
