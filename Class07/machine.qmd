@@ -1,0 +1,340 @@
+---
+title: "Class 07:Machine Learning"
+author: "Helenna Tran TSN: 200042830"
+format: pdf
+date: 10-20-26
+---
+
+## Background 
+
+Today we will explore some core machine learning methods that are very popular in bioinformatics. These include **clustering** and **dimensionality reduction**.
+
+## K-means
+
+The main function in "base R" for K-means clustering is called `kmeans()`
+
+Before we go too deep lets make up some "simple" data that we can cluster and know if we are getting good results or not. 
+
+```{r}
+
+rnorm(10)
+
+```
+
+```{r}
+hist(rnorm(100000))
+```
+
+Give me 30 points centered at +3 and a second set with a mean of +3
+```{r}
+rnorm(30, mean=-3)
+rnorm(30,mean=3)
+
+```
+
+```{r}
+tmp <- c(rnorm(30, mean=-3), rnorm(30, mean=3))
+
+x <-cbind(x= tmp, y=rev(tmp))
+x
+```
+```{r}
+
+plot(x)
+```
+Now let's try `kmeans()` on this input data `x`
+
+```{r}
+k <- kmeans(x, centers = 2)
+k
+```
+
+To get to the results we can use `k$size` etc. to access each component results: 
+
+> Q. How many points are in each cluster? 
+
+```{r}
+k$size
+
+```
+
+> Q. What "components" of your results object details cluster membership?
+
+```{r}
+k$cluster
+
+```
+
+
+
+> Q. What "component" of your results object details cluster?
+
+```{r}
+k$centers
+
+```
+
+
+> Q. Make a results figure of our data with points colored by cluster along with cluster centers?
+
+```{r}
+
+plot(x, col= c("red", "black"))
+
+```
+
+```{r}
+plot(x, col= k$cluster)
+points(k$centers, col="blue", pch=15)
+```
+
+>Q. Run kmeans again and cluster into 4 clusters producing a results figure with points colored by vluster and showing the cluster centers? 
+
+```{r}
+k4 <- kmeans(x, centers = 4)
+
+plot(x, col= k4$cluster)
+
+
+```
+
+> **N.B** You need to tell K-means the number of clusters (i.e. set `centers=2`)!!
+
+One approach is to try different values for `centers` and then pick the best one:
+
+```{r}
+ans <- NULL
+
+for(i in 1:10) {
+km <- kmeans (x, centers= i)
+ans<- c(ans, km$tot.withinss)
+
+}
+
+
+```
+
+```{r}
+
+plot(ans, typ="o",
+     xlab= "Number of clusters",
+     ylab= "Total sum of Squares Distance")
+
+```
+
+## Hierarchical Clustering 
+
+The main function in "base" R for is called `hclust()`
+
+This function does not take your "raw" data for clustering. You must first build a "distance matrix" from your data and pass this as input for `hclust()`.
+
+```{r}
+d <-dist(x)
+hc <- hclust(d)
+hc
+```
+
+
+```{r}
+ plot(hc)
+abline(h=8, col="red")
+```
+
+Once we have our `hclust` object (our "tree"/ cluster dendrogram) we can "cut" the tree to reveal the clustering pattern:
+
+```{r}
+cutree(hc, h=8)
+
+```
+You can use either `h=` or `k=` arguments to `cutree()`
+
+```{r}
+cutree(hc, k=4)
+
+```
+> Q. Make a plot of input data `x` with your clusters from `hclust()` (i.e colored by cluster membership from cutting the tree)?
+
+```{r}
+grps <- cutree(hc,h=8)
+
+plot(x, col = grps)
+
+```
+ 
+
+### Principal COmponent Alalysis (PCA)
+
+PCA is a dimensionality reduction method that is popular for revealing patterns in complex datasets
+
+### Analysis of UK food data 
+
+Let's look at some data on eating habits of folks from the UK to see if there are patterns and trends that have some regions being distinct ftom others. 
+
+
+### Data import 
+The data is made available in CSV format so we can use `read.csv()`: 
+
+
+```{r}
+x <- read.csv("https://tinyurl.com/UK-foods", row.names= 1)
+x
+View(x)
+
+
+```
+
+>Q1.How many rows and columns are in your new data frame named x? What R functions could you use to answer this questions?
+
+```{r}
+nrow(x)
+ncol(x)
+```
+
+
+>Q2. Which approach to solving the ‘row-names problem’ mentioned above do you prefer and why? Is one approach more robust than another under certain circumstances?
+
+I prefer the second approach (x <- read.csv(url, row.names = 1) because it's less complicated to read. The second approach is more robust because we can run the code many times without it deleting data.
+
+>Q3: Changing what optional argument in the above barplot() function results in the following plot?
+
+Changing the beside function to False, vertically stacks the values. This makes it easier to visually compare the datas. 
+```{r}
+barplot(as.matrix(x), beside=F, col=rainbow(nrow(x)))
+
+```
+
+
+>Q4: Changing what optional argument in the above ggplot() code results in a stacked barplot figure?
+
+Changing the position argument to "stack" will result in a stacked barplot figure
+
+```{r}
+library(tidyr)
+
+x_long <- x |> 
+  tibble::rownames_to_column("Food") |> 
+  pivot_longer(cols = -Food, 
+               names_to = "Country", 
+               values_to = "Consumption")
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(x_long) +
+  aes(x = Country, y = Consumption, fill = Food) +
+  geom_col(position = "stack") +
+  theme_bw()
+
+```
+
+>Q5: We can use the pairs() function to generate all pairwise plots for our countries. Can you make sense of the following code and resulting figure? What does it mean if a given point lies on the diagonal for a given plot?
+
+This plot takes all the 17 food items and does a comparison between every pair of countries. If a dot lands on the diagonal line, it means both countries eat the same amount of that food item. From what I see on the plot, England and Wales have dots that lined up close to this line, meaning their consumption levels for these items almost match.
+
+## Pairs plot that can be useful for relatively small data sets is a `pairs()` 
+
+```{r}
+
+pairs(x, col=rainbow(nrow(x)), pch=16)
+
+```
+
+
+>Q6. Based on the pairs and heatmap figures, which countries cluster together and what does this suggest about their food consumption patterns? Can you easily tell what the main differences between N. Ireland and the other countries of the UK in terms of this data-set?
+
+Based on the pairs and heatmap figures, the countries that cluster together first are England and Wales, joining in after is Scotland. This suggests that they eat the same amount of that food item. I see that N. Ireland has its own cluster meaning their food consumptions patterns are different from the other countries.
+
+You can't easily tell what the main differences are. The dendrogram on the side makes it easy to spot that N. Ireland is an outlier but to actually pinpoint what the differences are requires to look at every row.
+
+> **Keypoint**: Even relatively small datasets can prove challenging to interpret 
+
+Given that it is quite difficult to make sense of even this relatively small data set. Hopefully, we can clearly see that a powerful analytical method is absolutely necessary if we wish to observe trends and patterns in larger datasets.
+
+## PCA to the rescue
+
+The main function in "base" R for PCA is called `prcomp()`:
+This function will require the transpose of our dataset 
+
+```{r}
+pca <-prcomp(t(x))
+
+```
+
+We can see how well our PCA results are doing in terms of the *varience captured* from the original data in each pc.
+```{r}
+summary(pca)
+```
+
+I can see what is in my `pca` results object by: 
+
+```{r}
+attributes(pca)
+```
+Of these `pca$x` is our main result. We can use it to make a results figure often called a PCA plot (or score plot)
+
+```{r}
+pca$x
+```
+
+
+>Q7. Complete the code below to generate a plot of PC1 vs PC2. The second line adds text labels over the data points.
+
+```{r}
+library(ggplot2)
+
+# data frame
+df <- as.data.frame(pca$x)
+df$Country <- rownames(df)
+
+# plot
+ggplot(pca$x) +
+  aes(x = PC1, y = PC2, label = rownames(pca$x)) +
+  geom_point(size = 3) +
+  geom_text(vjust = -0.5) +
+  xlim(-270, 500) +
+  xlab("PC1") +
+  ylab("PC2") +
+  theme_bw()
+
+```
+>Q8. Customize your plot so that the colors of the country names match the colors in our UK and Ireland map and table at start of this document.
+
+```{r}
+
+ggplot(df) +
+  aes(x = PC1, y = PC2) +
+  geom_point(size = 3, color = "black") + 
+  geom_text(aes(col = Country, label = Country), vjust = -0.5) + 
+  scale_color_manual(values = c("England" = "orange", 
+                                "Wales" = "red", 
+                                "Scotland" = "blue", 
+                                "N.Ireland" = "darkgreen")) +
+  xlim(-270, 500) +
+  xlab("PC1") +
+  ylab("PC2") +
+  theme_bw()
+
+
+```
+
+A "loading" plot can show us how the original dimensions/ variables contribute to our new PC axis. This is detailed in the `pca$rotation` component of our result object: 
+
+```{r}
+pca$rotation
+
+```
+
+```{r}
+ggplot(pca$rotation) +
+  aes(x = PC2, y = reorder(rownames(pca$rotation), PC2)) +
+  geom_col(fill = "steelblue") +
+  xlab("PC2 Loading Score") +
+  ylab("") +
+  theme_bw()
+
+```
+
+> Q9: Generate a similar ‘loadings plot’ for PC2. What two food groups feature prominantely and what does PC2 maninly tell us about?
+
+The two prominent food groups are fresh potatoes and soft drinks. In contrast to PC1 where it showed main food differences nothern ireland is compared to everyone else, PC2 shows us the main food differences between Scotland, Wales, and England.
