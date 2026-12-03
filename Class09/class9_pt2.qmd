@@ -1,0 +1,143 @@
+---
+title: "Class 9: Comparative Structure Analysis"
+author: "Helenna Tran TSN: 200042830"
+format: html
+---
+
+## Background 
+
+Here we complete Lab 9 Section 5, all about comparatice analusis of protein structures. 
+
+## Setup
+Load the packages
+
+```{r}
+library(ggplot2)
+library( bio3d)
+library(msa)
+
+```
+
+>Q10. Which of the packages above is found only on BioConductor and not CRAN? 
+  msa is found only on BioConductor and not CRAN
+
+
+>Q11. Which of the above packages is not found on BioConductor or CRAN?: 
+  bio3d.view is not found on BioConductor or CRAN?
+
+>Q12. True or False? Functions from the pak package can be used to install packages from GitHub and BitBucket?
+  True
+  
+## Analysis Pipeline
+
+The main input will be a single database ID (accession number). We can change this in the future to run our analysis on any protein family.
+
+```{r}
+id <- "1ake_A"
+
+```
+
+
+```{r}
+aa <- get.seq(id)
+```
+
+```{r}
+#b <- blast.pdb(aa)
+
+```
+
+```{r}
+hits <- NULL
+hits$pdb.id <- c('1AKE_A','6S36_A','6RZE_A','3HPR_A','1E4V_A','5EJE_A',
+                 '1E4Y_A','3X2S_A','6HAP_A','6HAM_A','4K46_A','3GMT_A','4PZL_A')
+```
+
+```{r}
+# Download releated PDB files
+files <- get.pdb(hits$pdb.id, path="pdbs", split=TRUE, gzip=TRUE)
+```
+
+```{r}
+pdbs <- pdbaln(files, fit=TRUE, exefile="msa")
+
+```
+
+```{r}
+pdbs
+```
+
+```{r}
+ids <- basename.pdb(pdbs$id)
+
+anno <- pdb.annotate(ids)
+unique(anno$source)
+
+```
+
+```{r}
+anno
+```
+
+
+```{r}
+
+# perform pca
+pc.xray <- pca(pdbs)
+plot(pc.xray)
+
+```
+
+```{r}
+# Calculate RMSD
+rd <- rmsd(pdbs)
+
+# Structure-based clustering
+hc.rd <- hclust(dist(rd))
+grps.rd <- cutree(hc.rd, k=3)
+
+plot(pc.xray, pc.axes =c(1,2),col="grey50", bg=grps.rd, pch=21, cex=1)
+
+```
+
+
+```{r}
+
+library(bio3dview)
+
+# Interactive 3D visualization of PC-1 trajectory
+view.pca(pc.xray)
+
+```
+
+```{r}
+library(NGLVieweR)
+
+pc1 <- mktrj( pc.xray, pc=1, file= "pc_1.pdb")
+
+
+```
+
+
+![PC1 Trajectory Animation](PC_1.PDB_animate-trajectory.mp4)
+
+
+
+```{r}
+library(ggplot2)
+library(ggrepel)
+
+df <- data.frame(PC1=pc.xray$z[,1], 
+                 PC2=pc.xray$z[,2], 
+                 col=as.factor(grps.rd),
+                 ids=ids)
+
+p <- ggplot(df) + 
+  aes(PC1, PC2, col=col, label=ids) +
+  geom_point(size=2) +
+  geom_text_repel(max.overlaps = 20) +
+  theme(legend.position = "none")
+p
+```
+
+
