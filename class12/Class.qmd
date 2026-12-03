@@ -1,0 +1,273 @@
+---
+title: "Class13: RNA Seq Analysis with DESeq2"
+author: "Helenna Tran TSN: 200042830"
+format: pdf
+---
+
+## Background
+
+Today we will do our first RNASeq anaylsis of a dataset from a study of a common synthetic glucocoticoid, called dexamethastone, on airway smooth muscle cells.
+
+## Data Import
+
+There are two input CSV files to read, the first is so-called "counts" data the 2nd is metadata about the design of the experiment 
+
+```{r}
+counts <- read.csv("airway_scaledcounts.csv", row.names=1)
+metadata <-  read.csv("airway_metadata.csv")
+
+head(counts)
+head(metadata)
+```
+
+>Q1. How many genes are in this dataset?
+
+```{r}
+nrow(counts)
+```
+
+
+>Q2. How many 'control' cell lines do we have?
+
+```{r}
+sum(metadata$dex == "control")
+
+```
+##Analysis
+
+### Plan
+"control" vs "treated" We can calculate the mean count value for every gene (rows) in all 4 " control" experiments and compare it to the mean "count" value in all " treated" experiments 
+
+1. Extract all "control" colums 
+2. Calculate the mean for each row (gene) of these columns 
+3. Do the same for "treated" to get a `treated.mean`
+
+```{r}
+control.inds <-metadata$dex == "control"
+
+```
+
+
+```{r}
+control.counts <- counts [, control.inds]
+dim(control.counts)
+```
+
+```{r}
+#check if we extracted the right ones
+head(control.counts)
+```
+
+>Q3. How would you make the above code in either approach more robust? Is there a function that could help here? 
+
+We use `rowmeans()` to make more robust
+```{r}
+#calculate control means
+control.mean <- rowMeans(control.counts)
+```
+
+
+>Q4. Follow the same procedure for the treated samples (i.e. calculate the mean per gene across drug treated samples and assign to a labeled vector called treated.mean)
+
+NOW DO "TREATED"
+
+#shortcut: treated.mean <- rowMeans(counts [,metadata$dex =="treated])
+
+```{r}
+treated.inds <-metadata$dex == "treated"
+
+treated.counts <- counts [, treated.inds]
+
+dim(treated.counts)
+
+```
+
+```{r}
+#check if we extracted the right ones
+head(treated.counts)
+```
+```{r}
+#find treated mean
+treated.mean <- rowMeans(treated.counts)
+
+```
+
+For easy book-keeping lets store these two mean values together in one data.frame called `meancounts`
+
+```{r}
+meancounts <- data.frame(control.mean, treated.mean)
+```
+
+
+
+
+>Q5. Make a plot with base R or ggplot2
+
+```{r}
+plot(meancounts)
+
+```
+
+```{r}
+library (ggplot2)
+
+ggplot(meancounts) +
+  aes(control.mean, treated.mean)+
+  geom_point(alpha= 0.2)
+  
+```
+
+>Q.Redraw
+
+```{r}
+plot(meancounts, log="xy")
+```
+We can compare mean values of treated and control in terms of "log fold change values". Typically we use log2 units of "treated/control":
+
+```{r}
+#no change =0
+log2(20/20)
+```
+
+```{r}
+#up x2= 1
+log2(40/20)
+
+```
+
+```{r}
+#Down (below the line)
+log2(20/40)
+```
+
+Lets add our Log2 Fold change `log2fc` values to our `meancounts` data frame.
+
+
+```{r}
+meancounts$log2fc <-log2(meancounts$treated.mean /
+                           meancounts$control.mean)
+```
+
+
+```{r}
+head(meancounts)
+
+```
+A common threshold for calling a gene "up regulated" is a log2fc value of +2. For "down regulated" it is -2
+
+First filter out zero count genes -as we cant say anythign about them if we dont have any count data for them. 
+```{r}
+zero.vals <- which(meancounts[,1:2]==0,arr.ind= TRUE)
+
+to.rm <- unique(zero.vals[,1])
+mycounts <- meancounts [-to.rm,]
+head(mycounts)
+
+```
+>Q7. What is the purpose of the arr.ind argument in the which() function call above? Why would we then take the first column of the output and need to call the unique() function?
+
+It will cause which() to return both the row and column indices where there are TRUE values.The unique() function will make sure we dont count rows multiple times 
+
+>Q8. Using the up.ind vector above can you determine how many up regulated genes we have at the greater than 2 fc level? 
+
+```{r}
+up.ind <- mycounts$log2fc > 2
+sum(up.ind, na.rm = TRUE)
+```
+
+
+>Q9. Using the down.ind vector above can you determine how many down regulated genes we have at the greater than 2 fc level? 
+
+```{r}
+
+down.ind <- mycounts$log2fc < (-2)
+sum(down.ind, na.rm = TRUE)
+```
+
+>Q. How many genes are "up regulated" at +2 or above?
+
+```{r}
+sum(mycounts$log2fc >=2)
+```
+
+>Q10. Do you trust these results? Why or why not?
+
+No because fold change ignore statistal significants
+
+##DESeq2 Analysis
+
+Lets do this properly and put a P-value on these differences to keep our inner stats nerd happy!
+
+```{r, message= FALSE}
+library(DESeq2)
+```
+
+To use DESeq2 we need to have our input data (our `counts` and `metadat`) stored together in a specific format that DESeq uses.
+
+```{r}
+dds <- DESeqDataSetFromMatrix(countData = counts,
+                              colData = metadata,
+                              design= ~dex )
+```
+
+Now we can run the main analysis with the `DESeq()` function:
+```{r}
+ dds <-DESeq(dds)
+```
+
+>Q11.We can get our main results table from this `dds ` object with the `results()` function: 
+
+```{r}
+res <- results(dds)
+head(res)
+```
+
+
+
+## Summary Figure 
+
+A common plot in this type of work combines log2fc values and adjusted P-values together into one plot figure to highlight genes to focus on that both change allot in expression values and that change is significant. We call this Volcano plot
+
+```{r}
+ggplot( res)+
+  aes(log2FoldChange, padj)+ 
+  geom_point() 
+    
+```
+```{r}
+ggplot( res)+
+  aes(log2FoldChange, -log(padj))+ 
+  geom_point() +
+  geom_vline(xintercept= -2, col="red")+
+  geom_vline(xintercept= +2, col="red") + 
+  geom_hline(yintercept = -log(0.05), col= "red" )
+
+```
+ADD color to our volcano to clearly highligh the subset of genes that we will take foward next day 
+
+```{r}
+mycols <- rep("gray", nrow(res))
+mycols[ abs(res$log2FoldChange) > 2 ]  <- "red" 
+
+inds <- (res$padj < 0.01) & (abs(res$log2FoldChange) > 2 )
+mycols[ inds ] <- "blue"
+
+# Volcano plot with custom colors 
+plot( res$log2FoldChange,  -log(res$padj), 
+ col=mycols, ylab="-Log(P-value)", xlab="Log2(FoldChange)" )
+
+# Cut-off lines
+abline(v=c(-2,2), col="gray", lty=2)
+abline(h=-log(0.1), col="gray", lty=2)
+
+
+
+```
+
+
+Save our results so far
+```{r}
+write.csv(res, file= "my_results.csv")
+
+```
+

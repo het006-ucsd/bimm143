@@ -1,0 +1,912 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Class 11: AlphaFold anaylsis},
+  pdfauthor={Helenna},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Class 11: AlphaFold anaylsis}
+\author{Helenna}
+\date{}
+\begin{document}
+\maketitle
+
+
+\#\#Background
+
+We RAN 3 ALPHAfOLD2 PREDICTIONS,
+
+\begin{itemize}
+\tightlist
+\item
+  HIV-PR\_monomer
+\item
+  HIV- PR\_dimer
+\item
+  My find-a-gene protein sequence
+\end{itemize}
+
+Here we analyze the resulting models and make some diagnostioc plots
+that inform on model realibility
+
+\#\#HIV-PR Monomer
+
+\subsubsection{Read the 5AF models: HIV-PR
+Monomer}\label{read-the-5af-models-hiv-pr-monomer}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{list.files}\NormalTok{(}\AttributeTok{path=} \StringTok{"HIV\_monomerrr\_94b5b"}\NormalTok{,}
+            \AttributeTok{full.names =}\NormalTok{ T ,}
+            \AttributeTok{pattern =} \StringTok{".pdb"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb"
+[2] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_002_alphafold2_ptm_model_5_seed_000.pdb"
+[3] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb"
+[4] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_004_alphafold2_ptm_model_2_seed_000.pdb"
+[5] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_005_alphafold2_ptm_model_1_seed_000.pdb"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pdb\_files }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{ (}\AttributeTok{path=} \StringTok{"HIV\_monomerrr\_94b5b"}\NormalTok{,}
+            \AttributeTok{full.names =}\NormalTok{ T,}
+            \AttributeTok{pattern =} \StringTok{".pdb"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(bio3d)}
+
+\NormalTok{pdbs }\OtherTok{\textless{}{-}} \FunctionTok{pdbaln}\NormalTok{(pdb\_files, }\AttributeTok{fit=} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{exefile=} \StringTok{"msa"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Reading PDB files:
+HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb
+HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_002_alphafold2_ptm_model_5_seed_000.pdb
+HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb
+HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_004_alphafold2_ptm_model_2_seed_000.pdb
+HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_005_alphafold2_ptm_model_1_seed_000.pdb
+.....
+
+Extracting sequences
+
+pdb/seq: 1   name: HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb 
+pdb/seq: 2   name: HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_002_alphafold2_ptm_model_5_seed_000.pdb 
+pdb/seq: 3   name: HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb 
+pdb/seq: 4   name: HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_004_alphafold2_ptm_model_2_seed_000.pdb 
+pdb/seq: 5   name: HIV_monomerrr_94b5b/HIV_monomerrr_94b5b_unrelaxed_rank_005_alphafold2_ptm_model_1_seed_000.pdb 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#pdbs}
+\end{Highlighting}
+\end{Shaded}
+
+\#\#\#RMSD
+
+Calculate the RMSD of all models to each other
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{rd }\OtherTok{\textless{}{-}} \FunctionTok{rmsd}\NormalTok{(pdbs, }\AttributeTok{fit=}\NormalTok{ T)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning in rmsd(pdbs, fit = T): No indices provided, using the 99 non NA positions
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(pheatmap)}
+
+\FunctionTok{colnames}\NormalTok{(rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+\FunctionTok{rownames}\NormalTok{(rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+\FunctionTok{pheatmap}\NormalTok{(rd)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+
+\#\#\#RMSF
+
+Calculate RMSF- how far appart each amino- acid is from each other
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{rf }\OtherTok{\textless{}{-}}\FunctionTok{rmsf}\NormalTok{(pdbs}\SpecialCharTok{$}\NormalTok{xyz)}
+
+\FunctionTok{plot.bio3d}\NormalTok{(rf)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+
+\#\#\#Residue Conservation
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{aln\_file }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path=} \StringTok{"HIV\_monomerrr\_94b5b"}\NormalTok{,}
+                       \AttributeTok{pattern=}\StringTok{".a3m$"}\NormalTok{,}
+                        \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{aln\_file}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "HIV_monomerrr_94b5b/HIV_monomerrr_94b5b.a3m"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{aln }\OtherTok{\textless{}{-}} \FunctionTok{read.fasta}\NormalTok{(aln\_file[}\DecValTok{1}\NormalTok{], }\AttributeTok{to.upper =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] " ** Duplicated sequence id's: 101 **"
+\end{verbatim}
+
+we can score residue conservation in the alignment with the
+\texttt{conserv()}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sim }\OtherTok{\textless{}{-}} \FunctionTok{conserv}\NormalTok{(aln)}
+\end{Highlighting}
+\end{Shaded}
+
+Plot this conservation results
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(sim, }\AttributeTok{typ =}\StringTok{"h"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-10-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{con }\OtherTok{\textless{}{-}} \FunctionTok{consensus}\NormalTok{(aln, }\AttributeTok{cutoff =}\FloatTok{0.9}\NormalTok{)}
+\NormalTok{con}\SpecialCharTok{$}\NormalTok{seq}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  [1] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [19] "-" "-" "-" "-" "-" "-" "D" "T" "G" "A" "-" "-" "-" "-" "-" "-" "-" "-"
+ [37] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [55] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [73] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [91] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[109] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[127] "-" "-" "-" "-" "-" "-"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m1.pdb }\OtherTok{\textless{}{-}} \FunctionTok{read.pdb}\NormalTok{(pdb\_files[}\DecValTok{1}\NormalTok{])}
+\NormalTok{occ }\OtherTok{\textless{}{-}} \FunctionTok{vec2resno}\NormalTok{(sim[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{99}\NormalTok{], m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{resno)}
+\FunctionTok{write.pdb}\NormalTok{(m1.pdb, }\AttributeTok{o=}\NormalTok{occ, }\AttributeTok{file=}\StringTok{"m1\_conserv.pdb"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\#\#\#pLDDT \& PAE score plots
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(jsonlite)}
+
+\CommentTok{\# Find JSON score files in the HIV{-}PR monomer directory}
+\NormalTok{json\_files }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =} \StringTok{"HIV\_monomerrr\_94b5b"}\NormalTok{,}
+                         \AttributeTok{pattern =} \StringTok{".*predicted\_aligned\_error.*}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.json$|.*scores.*}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.json$"}\NormalTok{,}
+                         \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{pae1 }\OtherTok{\textless{}{-}} \FunctionTok{read\_json}\NormalTok{(json\_files[}\DecValTok{1}\NormalTok{], }\AttributeTok{simplifyVector =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{pae5 }\OtherTok{\textless{}{-}} \FunctionTok{read\_json}\NormalTok{(json\_files[}\DecValTok{5}\NormalTok{], }\AttributeTok{simplifyVector =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Inspect structure and check max PAE values}
+\FunctionTok{attributes}\NormalTok{(pae1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+$names
+[1] "predicted_aligned_error"     "max_predicted_aligned_error"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pae1}\SpecialCharTok{$}\NormalTok{max\_pae}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+NULL
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pae5}\SpecialCharTok{$}\NormalTok{max\_pae}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 19.48438
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plddt }\OtherTok{\textless{}{-}}\NormalTok{ m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{b[m1.pdb}\SpecialCharTok{$}\NormalTok{calpha]}
+
+\CommentTok{\# Plot pLDDT }
+\FunctionTok{plot}\NormalTok{(plddt, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkblue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+     \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"pLDDT Score"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"HIV{-}PR Monomer: Model 1 pLDDT Profile"}\NormalTok{)}
+
+\CommentTok{\# Add standard confidence reference lines }
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{70}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{90}\NormalTok{, }\AttributeTok{col =} \StringTok{"green"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-14-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pae\_matrix1 }\OtherTok{\textless{}{-}} \ControlFlowTok{if}\NormalTok{(}\StringTok{"predicted\_aligned\_error"} \SpecialCharTok{\%in\%} \FunctionTok{names}\NormalTok{(pae1)) pae1}\SpecialCharTok{$}\NormalTok{predicted\_aligned\_error }\ControlFlowTok{else}\NormalTok{ pae1}\SpecialCharTok{$}\NormalTok{pae}
+
+\CommentTok{\# Render the PAE heatmap}
+\FunctionTok{plot.dmat}\NormalTok{(pae\_matrix1,}
+          \AttributeTok{xlab =} \StringTok{"Residue Position (i)"}\NormalTok{,}
+          \AttributeTok{ylab =} \StringTok{"Residue Position (j)"}\NormalTok{,}
+          \AttributeTok{grid.col =} \StringTok{"black"}\NormalTok{,}
+          \AttributeTok{zlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{30}\NormalTok{),}
+          \AttributeTok{main =} \StringTok{"HIV{-}PR Monomer: Model 1 PAE"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-15-1.pdf}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \#\#HIV-PR Dimer
+\end{enumerate}
+
+\subsubsection{Read the 5AF models: HIV-PR
+Dimer}\label{read-the-5af-models-hiv-pr-dimer}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{results\_dir }\OtherTok{\textless{}{-}} \StringTok{"HIV\_dimer\_0cdc9"} 
+
+\NormalTok{dimer\_pdb\_files }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =}\NormalTok{ results\_dir,}
+                              \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.pdb$"}\NormalTok{, }
+                              \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Print our PDB file names}
+\FunctionTok{basename}\NormalTok{(pdb\_files)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "HIV_monomerrr_94b5b_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb"
+[2] "HIV_monomerrr_94b5b_unrelaxed_rank_002_alphafold2_ptm_model_5_seed_000.pdb"
+[3] "HIV_monomerrr_94b5b_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb"
+[4] "HIV_monomerrr_94b5b_unrelaxed_rank_004_alphafold2_ptm_model_2_seed_000.pdb"
+[5] "HIV_monomerrr_94b5b_unrelaxed_rank_005_alphafold2_ptm_model_1_seed_000.pdb"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(bio3d)}
+
+\CommentTok{\# Read all data from Models }
+\NormalTok{dimer\_pdbs }\OtherTok{\textless{}{-}} \FunctionTok{pdbaln}\NormalTok{(dimer\_pdb\_files, }\AttributeTok{fit =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{exefile =} \StringTok{"msa"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Reading PDB files:
+HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_000.pdb
+HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_002_alphafold2_multimer_v3_model_3_seed_000.pdb
+HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_003_alphafold2_multimer_v3_model_4_seed_000.pdb
+HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_004_alphafold2_multimer_v3_model_1_seed_000.pdb
+HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_005_alphafold2_multimer_v3_model_2_seed_000.pdb
+.....
+
+Extracting sequences
+
+pdb/seq: 1   name: HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_000.pdb 
+pdb/seq: 2   name: HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_002_alphafold2_multimer_v3_model_3_seed_000.pdb 
+pdb/seq: 3   name: HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_003_alphafold2_multimer_v3_model_4_seed_000.pdb 
+pdb/seq: 4   name: HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_004_alphafold2_multimer_v3_model_1_seed_000.pdb 
+pdb/seq: 5   name: HIV_dimer_0cdc9/HIV_dimer_0cdc9_unrelaxed_rank_005_alphafold2_multimer_v3_model_2_seed_000.pdb 
+\end{verbatim}
+
+\#\#\#RMSD
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_rd }\OtherTok{\textless{}{-}} \FunctionTok{rmsd}\NormalTok{(dimer\_pdbs, }\AttributeTok{fit =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning in rmsd(dimer_pdbs, fit = TRUE): No indices provided, using the 118 non NA positions
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{range}\NormalTok{(dimer\_rd)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.000 0.698
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(pheatmap)}
+
+\FunctionTok{colnames}\NormalTok{(dimer\_rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+\FunctionTok{rownames}\NormalTok{(dimer\_rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+\FunctionTok{pheatmap}\NormalTok{(dimer\_rd, }\AttributeTok{main =} \StringTok{"HIV{-}PR Dimer: Pairwise RMSD"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-19-1.pdf}}
+
+\#\#\#RMSF
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_rf }\OtherTok{\textless{}{-}} \FunctionTok{rmsf}\NormalTok{(dimer\_pdbs}\SpecialCharTok{$}\NormalTok{xyz)}
+
+\FunctionTok{plotb3}\NormalTok{(dimer\_rf, }\AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"RMSF (Å)"}\NormalTok{, }\AttributeTok{main =} \StringTok{"HIV{-}PR Dimer: RMSF Profile"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-20-1.pdf}}
+
+\#\#\#Residue Conservation
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_aln\_file }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =}\NormalTok{ results\_dir,}
+                            \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.a3m$"}\NormalTok{,}
+                            \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{dimer\_aln\_file}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "HIV_dimer_0cdc9/HIV_dimer_0cdc9.a3m"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_aln }\OtherTok{\textless{}{-}} \FunctionTok{read.fasta}\NormalTok{(dimer\_aln\_file[}\DecValTok{1}\NormalTok{], }\AttributeTok{to.upper =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] " ** Duplicated sequence id's: 101 **"
+[2] " ** Duplicated sequence id's: 101 **"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_sim }\OtherTok{\textless{}{-}} \FunctionTok{conserv}\NormalTok{(dimer\_aln)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(dimer\_sim, }\AttributeTok{typ =} \StringTok{"h"}\NormalTok{, }
+     \AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"Conservation Score"}\NormalTok{, }
+     \AttributeTok{main =} \StringTok{"HIV{-}PR Dimer Sequence Conservation"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-23-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_con }\OtherTok{\textless{}{-}} \FunctionTok{consensus}\NormalTok{(dimer\_aln, }\AttributeTok{cutoff =} \FloatTok{0.9}\NormalTok{)}
+\NormalTok{dimer\_con}\SpecialCharTok{$}\NormalTok{seq}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[20] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[39] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[58] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[77] "-" "-" "-"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_m1.pdb }\OtherTok{\textless{}{-}} \FunctionTok{read.pdb}\NormalTok{(dimer\_pdb\_files[}\DecValTok{1}\NormalTok{])}
+\NormalTok{dimer\_nres }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(dimer\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{resno[dimer\_m1.pdb}\SpecialCharTok{$}\NormalTok{calpha])}
+\NormalTok{dimer\_occ }\OtherTok{\textless{}{-}} \FunctionTok{vec2resno}\NormalTok{(dimer\_sim[}\DecValTok{1}\SpecialCharTok{:}\NormalTok{dimer\_nres], dimer\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{resno)}
+\FunctionTok{write.pdb}\NormalTok{(dimer\_m1.pdb, }\AttributeTok{o =}\NormalTok{ dimer\_occ, }\AttributeTok{file =} \StringTok{"dimer\_m1\_conserv.pdb"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\#\#\#pLDDT \& PAE score plots
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dimer\_plddt }\OtherTok{\textless{}{-}}\NormalTok{ dimer\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{b[dimer\_m1.pdb}\SpecialCharTok{$}\NormalTok{calpha]}
+
+\FunctionTok{plot}\NormalTok{(dimer\_plddt, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkblue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+     \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"pLDDT Score"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"HIV{-}PR Dimer: Model 1 pLDDT Profile"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{70}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{90}\NormalTok{, }\AttributeTok{col =} \StringTok{"green"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-26-1.pdf}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Find a gene Sequence
+\end{enumerate}
+
+\subsubsection{Read the 5AF models: Find a Gene
+Sequence}\label{read-the-5af-models-find-a-gene-sequence}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_pdb\_files }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =} \StringTok{"findagene\_3837d"}\NormalTok{,}
+                           \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{,}
+                           \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.pdb$"}\NormalTok{)}
+
+\NormalTok{fg\_pdb\_files}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "findagene_3837d/findagene_3837d_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb"
+[2] "findagene_3837d/findagene_3837d_unrelaxed_rank_002_alphafold2_ptm_model_1_seed_000.pdb"
+[3] "findagene_3837d/findagene_3837d_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb"
+[4] "findagene_3837d/findagene_3837d_unrelaxed_rank_004_alphafold2_ptm_model_4_seed_000.pdb"
+[5] "findagene_3837d/findagene_3837d_unrelaxed_rank_005_alphafold2_ptm_model_2_seed_000.pdb"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(bio3d)}
+
+\CommentTok{\# Superimpose and align all predicted PDB models}
+\NormalTok{fg\_pdbs }\OtherTok{\textless{}{-}} \FunctionTok{pdbaln}\NormalTok{(fg\_pdb\_files, }\AttributeTok{fit =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{exefile =} \StringTok{"msa"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Reading PDB files:
+findagene_3837d/findagene_3837d_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb
+findagene_3837d/findagene_3837d_unrelaxed_rank_002_alphafold2_ptm_model_1_seed_000.pdb
+findagene_3837d/findagene_3837d_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb
+findagene_3837d/findagene_3837d_unrelaxed_rank_004_alphafold2_ptm_model_4_seed_000.pdb
+findagene_3837d/findagene_3837d_unrelaxed_rank_005_alphafold2_ptm_model_2_seed_000.pdb
+.....
+
+Extracting sequences
+
+pdb/seq: 1   name: findagene_3837d/findagene_3837d_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb 
+pdb/seq: 2   name: findagene_3837d/findagene_3837d_unrelaxed_rank_002_alphafold2_ptm_model_1_seed_000.pdb 
+pdb/seq: 3   name: findagene_3837d/findagene_3837d_unrelaxed_rank_003_alphafold2_ptm_model_3_seed_000.pdb 
+pdb/seq: 4   name: findagene_3837d/findagene_3837d_unrelaxed_rank_004_alphafold2_ptm_model_4_seed_000.pdb 
+pdb/seq: 5   name: findagene_3837d/findagene_3837d_unrelaxed_rank_005_alphafold2_ptm_model_2_seed_000.pdb 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#fg\_pdbs}
+\end{Highlighting}
+\end{Shaded}
+
+\#\#\#RMSD
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_rd }\OtherTok{\textless{}{-}} \FunctionTok{rmsd}\NormalTok{(fg\_pdbs, }\AttributeTok{fit =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning in rmsd(fg_pdbs, fit = TRUE): No indices provided, using the 136 non NA positions
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(pheatmap)}
+
+\FunctionTok{colnames}\NormalTok{(fg\_rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+\FunctionTok{rownames}\NormalTok{(fg\_rd) }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"m"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+
+\CommentTok{\#RMSD Heatmap}
+\FunctionTok{pheatmap}\NormalTok{(fg\_rd, }\AttributeTok{main =} \StringTok{"Find{-}a{-}Gene Models: Pairwise RMSD"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-30-1.pdf}}
+
+\#\#\#RMSF
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_rf }\OtherTok{\textless{}{-}} \FunctionTok{rmsf}\NormalTok{(fg\_pdbs}\SpecialCharTok{$}\NormalTok{xyz)}
+
+\FunctionTok{plot.bio3d}\NormalTok{(fg\_rf)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-31-1.pdf}}
+
+\#\#\#Residue Conservation
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_aln\_file }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =} \StringTok{"findagene\_3837d"}\NormalTok{,}
+                          \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.a3m$"}\NormalTok{,}
+                          \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{fg\_aln\_file}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "findagene_3837d/findagene_3837d.a3m"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_aln }\OtherTok{\textless{}{-}} \FunctionTok{read.fasta}\NormalTok{(fg\_aln\_file[}\DecValTok{1}\NormalTok{], }\AttributeTok{to.upper =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] " ** Duplicated sequence id's: 101 **"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_sim }\OtherTok{\textless{}{-}} \FunctionTok{conserv}\NormalTok{(fg\_aln)}
+
+\CommentTok{\# Plot conservation histogram per position}
+\FunctionTok{plot}\NormalTok{(fg\_sim, }\AttributeTok{typ =} \StringTok{"h"}\NormalTok{, }
+     \AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"Conservation Score"}\NormalTok{, }
+     \AttributeTok{main =} \StringTok{"Find{-}a{-}Gene Sequence Conservation"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-33-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_con }\OtherTok{\textless{}{-}} \FunctionTok{consensus}\NormalTok{(fg\_aln, }\AttributeTok{cutoff =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{fg\_con}\SpecialCharTok{$}\NormalTok{seq}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  [1] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [19] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [37] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [55] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [73] "-" "-" "-" "-" "D" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+ [91] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[109] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[127] "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-" "-"
+[145] "-" "-" "-" "-" "-" "-" "-"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_m1.pdb }\OtherTok{\textless{}{-}} \FunctionTok{read.pdb}\NormalTok{(fg\_pdb\_files[}\DecValTok{1}\NormalTok{])}
+
+\NormalTok{fg\_nres }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(fg\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{resno[fg\_m1.pdb}\SpecialCharTok{$}\NormalTok{calpha])}
+\NormalTok{fg\_occ }\OtherTok{\textless{}{-}} \FunctionTok{vec2resno}\NormalTok{(fg\_sim[}\DecValTok{1}\SpecialCharTok{:}\NormalTok{fg\_nres], fg\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{resno)}
+
+\FunctionTok{write.pdb}\NormalTok{(fg\_m1.pdb, }\AttributeTok{o =}\NormalTok{ fg\_occ, }\AttributeTok{file =} \StringTok{"fg\_m1\_conserv.pdb"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\#\#\#pLDDT \& PAE score plots
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(jsonlite)}
+
+\NormalTok{fg\_json\_files }\OtherTok{\textless{}{-}} \FunctionTok{list.files}\NormalTok{(}\AttributeTok{path =} \StringTok{"findagene\_3837d"}\NormalTok{,}
+                            \AttributeTok{pattern =} \StringTok{".*predicted\_aligned\_error.*}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.json$|.*scores.*}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.json$"}\NormalTok{,}
+                            \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{jfile1 }\OtherTok{\textless{}{-}} \FunctionTok{read\_json}\NormalTok{(fg\_json\_files[}\DecValTok{1}\NormalTok{],}\AttributeTok{simplifyVector =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{attributes}\NormalTok{(jfile1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+$names
+[1] "predicted_aligned_error"     "max_predicted_aligned_error"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{jfile1}\SpecialCharTok{$}\NormalTok{max\_predicted\_aligned\_error}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 29.39062
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fg\_plddt }\OtherTok{\textless{}{-}}\NormalTok{ fg\_m1.pdb}\SpecialCharTok{$}\NormalTok{atom}\SpecialCharTok{$}\NormalTok{b[fg\_m1.pdb}\SpecialCharTok{$}\NormalTok{calpha]}
+
+\FunctionTok{plot}\NormalTok{(fg\_plddt, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkblue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+     \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"Residue Position"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"pLDDT Score"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Find{-}a{-}Gene: Model 1 pLDDT Profile"}\NormalTok{)}
+
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{70}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{90}\NormalTok{, }\AttributeTok{col =} \StringTok{"green"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-39-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot.dmat}\NormalTok{(jfile1}\SpecialCharTok{$}\NormalTok{predicted\_aligned\_error,}
+          \AttributeTok{xlab =} \StringTok{"Residue Position (i)"}\NormalTok{,}
+          \AttributeTok{ylab =} \StringTok{"Residue Position (j)"}\NormalTok{,}
+          \AttributeTok{grid.col =} \StringTok{"black"}\NormalTok{,}
+          \AttributeTok{zlim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{30}\NormalTok{),}
+          \AttributeTok{main =} \StringTok{"Find{-}a{-}Gene: Model 1 PAE"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{class11pro_files/figure-pdf/unnamed-chunk-40-1.pdf}}
+
+
+
+
+\end{document}
