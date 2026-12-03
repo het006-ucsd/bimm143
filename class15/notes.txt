@@ -1,0 +1,41 @@
+Nano is a simple text editor.
+Some key UNIX commands include 
+
+- pwd:	 Print Working Dir (where are we)
+- cd:	 Change directory (move around)
+- ls:	 List files in current Dir
+- mkdir: Make a new Dir (new folder)
+- Less: Pager to display/read txt files( q to exit)
+- rm: ReMove, i.e. delete BE CAREFULL!!!
+
+>Q. Can you list out all PDF files in your Downloads?
+ls ~/Downloads/*.pdf
+
+>Q. Can I create a new dir in my ~Downloads dir called pdfs? 
+mkdir ~/Downloads/pdfs
+
+>Q. Can I move all my Downloads pdf files to my new pdfs dir (i.e. tidy up all my PDF files)
+mv ~/Download/*.pdf ~/Download/pdfs/.
+
+Change the permissions on our AWS keyfile: 
+chmod 400 "~/Downloads/bimm143_ht.pem"
+
+KEY="/c/Users/helen/Downloads/bimm143_ht.pem"
+SERVER="ubuntu@ec2-35-86-237-192.us-west-2.compute.amazonaws.com"
+
+#Connect to remote machine 
+ssh -i $KEY $SERVER
+
+scp -i $KEY $SERVER:/home/ubuntu/work/mm-second.x.zebrafish.tsv .
+
+>Q1.  What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+Wild card, mathces anything... selects all the files that has faa
+
+>Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+57055
+
+>Q3. What happens if you run the above head command without the > mm-first.fa part?
+
+>Q4. What happens if you were to use two ‘>’ symbols (i.e. >> mm-first.fa)?
+
+You can do less mm-first.fa to see the contents of that file (or more mm-first.fa). Type space-bar to move down and ‘q’ to get out of paging mode.
