@@ -1,0 +1,21 @@
+---
+title: "Lab15"
+author: "Helenna Tran TSN:200042830"
+format: html
+---
+
+```{r}
+res <- read.delim("mm-second.x.zebrafish.tsv", header = FALSE)
+
+colnames(res) <- c("qseqid", "sseqid", "pident",
+                   "length", "mismatch", "gapopen",
+                   "qstart", "qend", "sstart",
+                   "send", "evalue", "bitscore")
+
+```
+
+```{r}
+# Total number  alignments
+nrow(res)
+```
+
