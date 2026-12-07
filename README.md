@@ -3,8 +3,8 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
 
 - Class 04: [Introduction to R](Class04/Class04)
 - Class 05: [Data Viz with ggplot](class055/class05.html)
-- Class 06: [R Function]()
-- Class 07: [Introduction to Machine learning for bioinformatics]()
+- Class 06: [R Function](class06/Class066.html)
+- Class 07: [Introduction to Machine learning for bioinformatics](Class07/machine.pdf)
 - Class 08: [Unsupervised learning mini-projects]()
 - Class 09: [Structural Bioinformatics pt1]()
 - Class 10: [Candy mini-project]()
@@ -13,3 +13,6 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
 - Class 13: [RNA-Seq mini project]()
 - Class 14: [Hands-on with Git and GitHub]()
 - Class 15: [Essential UNIX for bioinformatics]()
+- Class 16: [Analyzing sequencing data in the cloud]()
+- Class 17:[Genome informatics and high throughput sequencing]()
+- Class 19: [Investigating pertussis resurgence mini-project]()
