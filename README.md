@@ -10,7 +10,7 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
 - Class 10: [Candy mini-project](Class10/class10halloween.pdf)
 - Class 11: [Structural Bioinformatics pt2](Class11/class11pro.html)
 - Class 12: [Transcriptomics, RNA-Seq analysis, and the interpretation of gene lists](class12/Class.pdf)
-- Class 13: [RNA-Seq mini project]()
+- Class 13: [RNA-Seq mini project](CLass 14/Class14_DESEq2.html)
 - Class 14: [Hands-on with Git and GitHub]()
 - Class 15: [Essential UNIX for bioinformatics]()
 - Class 16: [Analyzing sequencing data in the cloud]()
